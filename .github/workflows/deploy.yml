@@ -37,6 +37,10 @@ jobs:
 
       - run: npm ci
 
+      # ESLint (React, hooks, accessibilité) + vérification des types : bloque la publication en cas d'erreur.
+      - name: Lint
+        run: npm run lint
+
       # Refait les captures des projets en ligne (résidences, U-Report, PaymeChap).
       # En cas d'échec, les images du dépôt sont gardées : la publication continue.
       - name: Captures à jour des sites en ligne

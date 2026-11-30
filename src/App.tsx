@@ -12,6 +12,9 @@ import { Footer } from "./components/Footer";
 import { FloatingContact } from "./components/FloatingContact";
 import { useTilt } from "./hooks/useTilt";
 
+/** Adresse de l'accueil (base de déploiement, ex. « /portfolio/ »). */
+const HOME_URL = import.meta.env.BASE_URL;
+
 function NotFound() {
   const { t } = useI18n();
   return (
@@ -19,7 +22,7 @@ function NotFound() {
       <p className="eyebrow">404</p>
       <h1 className="display mt-4 text-6xl text-paper">{t.notFound.title}</h1>
       <p className="mt-4 text-mute">{t.notFound.body}</p>
-      <a href={import.meta.env.BASE_URL} className="btn btn-primary mx-auto mt-8">
+      <a href={HOME_URL} className="btn btn-primary mx-auto mt-8">
         {t.notFound.back}
       </a>
     </main>

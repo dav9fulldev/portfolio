@@ -2,7 +2,8 @@ import { BrainCircuit, Database, Monitor, Server, Smartphone } from "lucide-reac
 import { useI18n } from "../i18n/LanguageContext";
 import { SectionHeading } from "./SectionHeading";
 import { Reveal } from "./Reveal";
-import { CarouselNav, SLIDE, TRACK, useCarousel } from "./Carousel";
+import { CarouselNav } from "./Carousel";
+import { SLIDE, TRACK, useCarousel } from "../hooks/useCarousel";
 import { TechMarquee } from "./TechMarquee";
 
 type Level = "mastered" | "practiced" | "discovered";
@@ -37,7 +38,7 @@ const CHIP: Record<Level, string> = {
 export function Expertise() {
   const { t } = useI18n();
   const e = t.expertise;
-  const carousel = useCarousel<HTMLUListElement>();
+  const { ref: trackRef, onScroll, active, goTo } = useCarousel<HTMLUListElement>();
 
   return (
     <section id="expertise" className="border-t border-line bg-deep/40 py-24 md:py-32">
@@ -54,8 +55,8 @@ export function Expertise() {
         </Reveal>
 
         <ul
-          ref={carousel.ref}
-          onScroll={carousel.onScroll}
+          ref={trackRef}
+          onScroll={onScroll}
           aria-roledescription={e.carousel}
           className={`${TRACK} mt-10 md:grid md:grid-cols-2 md:gap-px md:overflow-hidden md:rounded-[1.4rem] md:border md:border-line md:bg-line lg:grid-cols-6`}
         >
@@ -93,7 +94,7 @@ export function Expertise() {
           ))}
         </ul>
 
-        <CarouselNav names={e.areas.map((a) => a.t)} active={carousel.active} goTo={carousel.goTo} labels={e} />
+        <CarouselNav names={e.areas.map((a) => a.t)} active={active} goTo={goTo} labels={e} />
       </div>
       {/* Bandes pleine largeur : hors du conteneur pour défiler d'un bord à l'autre */}
       <TechMarquee />

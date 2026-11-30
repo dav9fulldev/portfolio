@@ -1,0 +1,6 @@
+# Configuration de l'outil `lint` (npm i -g lint) : il délègue à ESLint et à sa configuration
+# du dépôt (eslint.config.js). Biome n'est pas utilisé : il ne couvre pas les règles React Hooks
+# et d'accessibilité (jsx-a11y) dont ce projet a besoin.
+linters:
+  enabled:
+    - eslint

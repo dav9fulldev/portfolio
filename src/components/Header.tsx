@@ -5,31 +5,13 @@ import { useI18n } from "../i18n/LanguageContext";
 import { useActiveSection } from "../hooks/useActiveSection";
 import { useTheme } from "../hooks/useTheme";
 import { Logo } from "./Logo";
+import { SECTIONS } from "../config/sections";
 
-export const SECTIONS = ["home", "projects", "journey", "expertise", "services", "about", "contact"] as const;
 
-export function Header() {
+/** Bascule FR / EN. */
+function LangButton({ className = "" }: { className?: string }) {
   const { t, lang, toggle } = useI18n();
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const active = useActiveSection(SECTIONS);
-  const { theme, toggle: toggleTheme } = useTheme();
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
-  const LangButton = ({ className = "" }: { className?: string }) => (
+  return (
     <button
       type="button"
       onClick={toggle}
@@ -49,21 +31,45 @@ export function Header() {
       ))}
     </button>
   );
+}
 
-  const ThemeButton = ({ className = "" }: { className?: string }) => {
-    const label = theme === "dark" ? t.nav.toLight : t.nav.toDark;
-    return (
-      <button
-        type="button"
-        onClick={toggleTheme}
-        aria-label={label}
-        title={label}
-        className={`grid h-10 w-10 place-items-center rounded-full border border-line-strong text-paper transition-colors hover:border-gold hover:text-gold ${className}`}
-      >
-        {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-      </button>
-    );
-  };
+/** Bascule clair / sombre. */
+function ThemeButton({ theme, onToggle, className = "" }: { theme: string; onToggle: () => void; className?: string }) {
+  const { t } = useI18n();
+  const label = theme === "dark" ? t.nav.toLight : t.nav.toDark;
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={label}
+      title={label}
+      className={`grid h-10 w-10 place-items-center rounded-full border border-line-strong text-paper transition-colors hover:border-gold hover:text-gold ${className}`}
+    >
+      {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+    </button>
+  );
+}
+
+export function Header() {
+  const { t } = useI18n();
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const active = useActiveSection(SECTIONS);
+  const { theme, toggle: toggleTheme } = useTheme();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
     <header
@@ -106,7 +112,7 @@ export function Header() {
             </a>
           ))}
           <LangButton className="ml-2 xl:ml-3" />
-          <ThemeButton className="ml-2" />
+          <ThemeButton theme={theme} onToggle={toggleTheme} className="ml-2" />
           <a href="#contact" className="btn btn-primary ml-3 !h-10 !px-5 !text-[0.86rem]">
             {t.nav.cta}
           </a>
@@ -114,7 +120,7 @@ export function Header() {
 
         <div className="flex items-center gap-2 lg:hidden">
           <LangButton />
-          <ThemeButton />
+          <ThemeButton theme={theme} onToggle={toggleTheme} />
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}

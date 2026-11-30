@@ -7,6 +7,7 @@
  * Usage : node scripts/capture-covers.mjs
  * (PW_MODULE permet d'indiquer un autre module Playwright, par ex. playwright-core en local.)
  */
+/* global document -- utilisé dans les fonctions exécutées par le navigateur (page.evaluate) */
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 

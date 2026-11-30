@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Mail } from "lucide-react";
 import { useI18n } from "../i18n/LanguageContext";
 import { useActiveSection } from "../hooks/useActiveSection";
-import { SECTIONS } from "./Header";
+import { SECTIONS } from "../config/sections";
 
 /**
  * Téléphone et tablette : bouton « Me contacter » toujours à portée de pouce.

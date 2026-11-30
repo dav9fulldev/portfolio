@@ -159,6 +159,8 @@ export function ProjectDetail({ project: p, onClose }: { project: Project; onClo
           {p.pitch && (
             <figure className="mt-8">
               <div className={`overflow-hidden rounded-2xl border border-line-strong bg-black ${p.pitch.portrait ? "mx-auto max-w-[20rem]" : ""}`}>
+                {/* Pas encore de sous-titres pour les pitchs : à ajouter (fichier .vtt) dès qu'ils seront transcrits. */}
+                {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
                 <video
                   src={p.pitch.src}
                   poster={p.pitch.poster}

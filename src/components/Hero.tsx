@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "motion/react";
 import { ArrowRight, Award, Download, Mail, MapPin } from "lucide-react";
 import { useI18n } from "../i18n/LanguageContext";
@@ -64,8 +64,8 @@ function Float({
 /** Position de la souris dans le hero, normalisée entre -0,5 et 0,5 et amortie par un ressort. */
 function usePointer() {
   const reduce = useReducedMotion();
-  const [fine, setFine] = useState(false);
-  useEffect(() => setFine(window.matchMedia("(hover: hover) and (pointer: fine)").matches), []);
+  // Souris ou trackpad : calculé une fois au montage (site rendu uniquement côté navigateur).
+  const [fine] = useState(() => window.matchMedia("(hover: hover) and (pointer: fine)").matches);
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
   const spring = { stiffness: 120, damping: 18, mass: 0.6 };

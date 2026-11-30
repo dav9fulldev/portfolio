@@ -8,7 +8,8 @@ import { Reveal } from "./Reveal";
 import { ProjectCover } from "./ProjectCover";
 import { ProjectDetail } from "./ProjectDetail";
 import { DevpostIcon, GithubIcon } from "./Icons";
-import { CarouselNav, SLIDE, TRACK, useCarousel } from "./Carousel";
+import { CarouselNav } from "./Carousel";
+import { SLIDE, TRACK, useCarousel } from "../hooks/useCarousel";
 
 // Composition éditoriale : alternance de largeurs sur une grille de 12 colonnes.
 // Ordre : du projet le plus parlant (primé, fintech) aux réalisations plus modestes.
@@ -19,7 +20,7 @@ const HASH_PREFIX = "#projects/";
 export function Projects() {
   const { t, lang } = useI18n();
   const [openSlug, setOpenSlug] = useState<string | null>(null);
-  const carousel = useCarousel<HTMLUListElement>();
+  const { ref: trackRef, onScroll, active, goTo } = useCarousel<HTMLUListElement>();
 
   const ordered = ORDER.map((s) => projects.find((p) => p.slug === s)).filter((p): p is Project => !!p);
   const current = projects.find((p) => p.slug === openSlug) ?? null;
@@ -50,8 +51,8 @@ export function Projects() {
         <SectionHeading index="01" label={t.projects.label} title={t.projects.title} intro={t.projects.intro} />
 
         <ul
-          ref={carousel.ref}
-          onScroll={carousel.onScroll}
+          ref={trackRef}
+          onScroll={onScroll}
           aria-roledescription={t.projects.carousel}
           className={`${TRACK} mt-14 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible lg:grid-cols-12`}
         >
@@ -163,8 +164,8 @@ export function Projects() {
 
         <CarouselNav
           names={ordered.map((p) => p.name)}
-          active={carousel.active}
-          goTo={carousel.goTo}
+          active={active}
+          goTo={goTo}
           labels={t.projects}
         />
 
