@@ -86,11 +86,10 @@ Aucun service d'envoi n'est configuré : le contact passe par e-mail (`mailto:`)
 
 ## Principes de contenu
 
-Toutes les informations proviennent des dépôts publics (README, code, releases) ou du parcours fourni par l'auteur. StoryGriot AI est documenté à partir de sa page DevPost. Les projets dont le code n'est pas public (RestoGestion, U-Report Cocody) sont signalés comme tels. L'illustration de RestoGestion est une représentation du concept, explicitement indiquée comme n'étant pas une capture d'écran. Aucune statistique n'est inventée.
+Toutes les informations proviennent des dépôts publics (README, code, releases) ou du parcours fourni par l'auteur. StoryGriot AI est documenté à partir de sa page DevPost. Le code de RestoGestion n'étant pas public, le projet est signalé comme tel. L'illustration de RestoGestion est une représentation du concept, explicitement indiquée comme n'étant pas une capture d'écran. Aucune statistique n'est inventée.
 
 ## Reste à personnaliser
 
 - **RestoGestion** : préciser dans `src/data/projects.ts` les fonctionnalités déjà développées et celles encore prévues, ajouter la stack et, dès que possible, une vraie capture d'écran (remplacer `cover` par `{ kind: "image", src: asset("/projects/restogestion.jpg") }`).
-- **U-Report Cocody** : ajouter un lien (dépôt ou démo) et la stack si le projet devient public.
 - **GIM-UEMOA** : ajuster la description du poste dans `src/i18n/translations.ts` (section `journey`) si vous souhaitez détailler vos missions.
 - **CV** : remplacer `public/cv/Brou-David-Yao-CV.pdf` à chaque mise à jour.

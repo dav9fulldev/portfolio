@@ -41,7 +41,7 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      # Refait les captures des projets en ligne (résidences, U-Report, PaymeChap).
+      # Refait les captures des projets en ligne (résidences, PaymeChap).
       # En cas d'échec, les images du dépôt sont gardées : la publication continue.
       - name: Captures à jour des sites en ligne
         if: github.event_name != 'pull_request'

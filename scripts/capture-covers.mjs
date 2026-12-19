@@ -21,13 +21,6 @@ const SITES = [
     // Bandeau affiché pendant le réveil du serveur (hébergement gratuit) : on attend qu'il disparaisse.
     waitGone: ["Connexion au serveur"],
   },
-  {
-    file: "ureport-cocody.jpg",
-    url: "https://ureport-cocody.vercel.app/",
-    // Écran de chargement de l'application, puis fenêtre de consentement aux cookies (refusée : choix minimal).
-    waitGone: ["Chargement"],
-    dismiss: { button: /essentiels uniquement/i, gone: "Respect de votre vie" },
-  },
   { file: "paymechap.jpg", url: "https://paymechap.com" },
 ];
 
